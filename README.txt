@@ -8,3 +8,5 @@ Ne téléversez pas le ZIP lui-même : extrayez les fichiers puis téléversez-l
 Demande d’accord : sélectionnez les articles, renseignez le contexte des travaux, puis choisissez « Créer le courriel avec tableau ». Le fichier .eml téléchargé contient un vrai tableau HTML (Code SIGMA, Désignation, Qté demandée, Qté en stock). Ouvrez ce fichier avec Outlook pour consulter le message.
 
 Outlook iPhone : le bouton copie le message avec un tableau HTML enrichi et ouvre un nouveau courriel. Le corps est aussi prérempli en texte lisible. Pour obtenir le tableau HTML, sélectionnez tout le corps dans Outlook puis choisissez Coller.
+
+Outlook sur téléphone : le courriel contient un emplacement [COLLER LE TABLEAU ICI]. Le bouton copie uniquement le tableau HTML. Dans Outlook, sélectionnez cet emplacement et choisissez Coller. Le tableau utilise une largeur adaptée au mobile, un fond clair, et les quatre colonnes Code SIGMA, Désignation, Qté demandée et Qté en stock.
