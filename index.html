@@ -749,11 +749,12 @@ $('#requestPrepApproval').onclick=()=>{
   const chosen=rows.filter(row=>selectedRows.has(row._id));if(!chosen.length)return;
   const context=$('#prepWorkContext').value.trim()||'……';
   const clean=value=>String(value??'').replace(/[|\r\n]+/g,' ').trim();
-  const widths={code:12,desc:Math.max(11,...chosen.map(row=>clean(row.Des_Article||'Désignation non renseignée').length)),requested:14,stock:15};
-  const pad=(value,width)=>String(value).padEnd(width,' ');
-  const sep='+'+'-'.repeat(widths.code+2)+'+'+'-'.repeat(widths.desc+2)+'+'+'-'.repeat(widths.requested+2)+'+'+'-'.repeat(widths.stock+2)+'+';
-  const tableRow=(code,desc,requested,stock)=>'| '+pad(code,widths.code)+' | '+pad(desc,widths.desc)+' | '+pad(requested,widths.requested)+' | '+pad(stock,widths.stock)+' |';
-  const items=[sep,tableRow('Code SIGMA','Désignation','Qté demandée','Qté en stock'),sep,...chosen.map(row=>tableRow(clean(row.Article||'Non renseigné'),clean(row.Des_Article||'Désignation non renseignée'),fn(Number(row.Quantite)||Number(row.Qte_Due)||1),fn(Number(row.Qte_Mise_Disposition)||0))),sep].join('\r\n');
+  const items=chosen.map((row,index)=>[
+    (index+1)+'. Code SIGMA : '+clean(row.Article||'Non renseigné'),
+    '   Désignation : '+clean(row.Des_Article||'Désignation non renseignée'),
+    '   Quantité demandée : '+fn(Number(row.Quantite)||Number(row.Qte_Due)||1),
+    '   Quantité en stock : '+fn(Number(row.Qte_Mise_Disposition)||0)
+  ].join('\r\n')).join('\r\n\r\n');
   const body=['Bonjour,','','Dans le cadre des travaux ('+context+'), nous vous remercions de bien vouloir nous donner votre accord pour la préparation et la mise à disposition des articles ci-dessous :','',items,'','Merci d’avance pour votre accord.','','Cordialement,'].join('\r\n');
   const subject='Demande d’accord pour la préparation des articles sélectionnés';
   window.location.href='mailto:?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
