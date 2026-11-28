@@ -747,7 +747,7 @@ $('#tb').addEventListener('change',event=>{
 });
 $('#requestPrepApproval').onclick=()=>{
   const chosen=rows.filter(row=>selectedRows.has(row._id));if(!chosen.length)return;
-  const context=$('#prepWorkContext').value.trim()||'……';
+  const context=$('#prepWorkContext').value.trim()||'......';
   const clean=value=>String(value??'').replace(/[|\r\n]+/g,' ').replace(/\s+/g,' ').trim();
   const items=[
     '| Code SIGMA | Désignation | Qté demandée | Qté en stock |',
