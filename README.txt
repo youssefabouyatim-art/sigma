@@ -4,3 +4,5 @@ Contenu à extraire dans le dossier racine du dépôt GitHub Pages, en remplaça
 Fonctions incluses : filtre « Retard et stock nul », échéances sous 7 jours, date du dernier import, double-clic sur la désignation pour rechercher sur Google, « Article en retard » en rouge si aucune action n’est saisie, copie des informations de ligne.
 
 Ne téléversez pas le ZIP lui-même : extrayez les fichiers puis téléversez-les dans le dépôt.
+
+Demande d’accord : sélectionnez les articles, renseignez le contexte des travaux, puis choisissez « Créer le courriel avec tableau ». Le fichier .eml téléchargé contient un vrai tableau HTML (Code SIGMA, Désignation, Qté demandée, Qté en stock). Ouvrez ce fichier avec Outlook pour consulter le message.
