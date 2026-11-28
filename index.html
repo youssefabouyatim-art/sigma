@@ -279,6 +279,7 @@ header{padding:14px 28px}header h1{font-size:20px}
 #savedViewStatus:empty { display: none }
 
 .selection-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 12px;padding:10px 12px;border:1px solid var(--bd);border-left:4px solid #a3540c;border-radius:10px;background:var(--card)}
+.selection-toolbar small{flex-basis:100%;color:var(--mut);font-size:12px}
 .selection-toolbar[hidden]{display:none}.selection-toolbar input{flex:1 1 240px;min-width:180px}.selection-toolbar button:first-of-type{background:#a3540c;color:white;border-color:#a3540c}
 .row-select-label{display:inline-flex;align-items:center;gap:7px;cursor:pointer}.row-select{width:18px;height:18px;accent-color:#a3540c;vertical-align:middle}
 @media(max-width:700px){.selection-toolbar{position:sticky;bottom:8px;z-index:8;box-shadow:0 4px 16px #0003}.selection-toolbar button{flex:1 1 100%}}
@@ -424,7 +425,7 @@ header{padding:14px 28px}header h1{font-size:20px}
     </section>
     </div>
     <h2 id="detailHeading">Détail des DA et commandes</h2>
-    <div id="selectionToolbar" class="selection-toolbar" hidden><span><b id="selectedCount">0</b> article(s) sélectionné(s)</span><input id="prepWorkContext" type="text" maxlength="180" placeholder="Contexte des travaux (facultatif), ex. installation d’une pompe"><button id="requestPrepApproval" type="button">Créer le courriel avec tableau</button><button id="clearSelection" type="button">Effacer la sélection</button></div>
+    <div id="selectionToolbar" class="selection-toolbar" hidden><span><b id="selectedCount">0</b> article(s) sélectionné(s)</span><input id="prepWorkContext" type="text" maxlength="180" placeholder="Contexte des travaux (facultatif), ex. installation d’une pompe"><button id="requestPrepApproval" type="button">Copier le courriel et ouvrir Outlook</button><button id="clearSelection" type="button">Effacer la sélection</button><small>Pour insérer le tableau HTML dans Outlook : sélectionne tout le corps du message puis appuie sur « Coller ».</small></div>
     <div id="mobileDetailSearch" class="mobile-only mobile-detail-search" hidden></div>
     <div class="mobile-detail-options mobile-only">
       <div class="mobile-layout-buttons" role="group" aria-label="Affichage des DA et commandes">
@@ -745,7 +746,7 @@ $('#tb').addEventListener('change',event=>{
   input.checked?selectedRows.add(input.dataset.selectId):selectedRows.delete(input.dataset.selectId);
   updateSelectionToolbar();
 });
-$('#requestPrepApproval').onclick=()=>{
+$('#requestPrepApproval').onclick=async()=>{
   const chosen=rows.filter(row=>selectedRows.has(row._id));if(!chosen.length)return;
   const context=$('#prepWorkContext').value.trim()||'......';
   const clean=value=>String(value??'').replace(/[\r\n]+/g,' ').replace(/\s+/g,' ').trim();
@@ -759,9 +760,15 @@ $('#requestPrepApproval').onclick=()=>{
   const boundary='SIGMA_'+Date.now().toString(36);
   const subjectEncoded='=?UTF-8?B?'+btoa(unescape(encodeURIComponent(subject)))+'?=';
   const eml=['To:','Subject: '+subjectEncoded,'MIME-Version: 1.0','Content-Type: multipart/alternative; boundary="'+boundary+'"','','--'+boundary,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',toBase64(plain),'--'+boundary,'Content-Type: text/html; charset=UTF-8','Content-Transfer-Encoding: base64','',toBase64(html),'--'+boundary+'--',''].join('\r\n');
-  const url=URL.createObjectURL(new Blob([eml],{type:'message/rfc822'}));
-  const link=document.createElement('a');link.href=url;link.download='Demande_accord_preparation_SIGMA.eml';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-  alert('Le courriel avec le tableau est prêt. Ouvrez le fichier .eml téléchargé avec Outlook pour afficher le vrai tableau HTML.');
+  try{
+    if(!navigator.clipboard?.write||!window.ClipboardItem)throw new Error('Presse-papiers enrichi indisponible');
+    await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);
+    window.location.href='mailto:?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(plain);
+  }catch(error){
+    const url=URL.createObjectURL(new Blob([eml],{type:'message/rfc822'}));
+    const link=document.createElement('a');link.href=url;link.download='Demande_accord_preparation_SIGMA.eml';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    alert('La copie du tableau n’est pas disponible dans ce navigateur. Le fichier .eml est téléchargé, mais Outlook iPhone peut l’ajouter comme pièce jointe au lieu de remplir le message.');
+  }
 };
 $('#clearSelection').onclick=()=>{selectedRows.clear();render();updateSelectionToolbar()};
 $('#th').onclick=e=>{if(e.target.closest('.col-resize-grip'))return;const k=e.target.closest('th')?.dataset.k;if(!k)return;sort={k,d:sort.k===k?-sort.d:1};render()};

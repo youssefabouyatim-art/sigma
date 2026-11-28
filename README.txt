@@ -6,3 +6,5 @@ Fonctions incluses : filtre « Retard et stock nul », échéances sous 7 jours,
 Ne téléversez pas le ZIP lui-même : extrayez les fichiers puis téléversez-les dans le dépôt.
 
 Demande d’accord : sélectionnez les articles, renseignez le contexte des travaux, puis choisissez « Créer le courriel avec tableau ». Le fichier .eml téléchargé contient un vrai tableau HTML (Code SIGMA, Désignation, Qté demandée, Qté en stock). Ouvrez ce fichier avec Outlook pour consulter le message.
+
+Outlook iPhone : le bouton copie le message avec un tableau HTML enrichi et ouvre un nouveau courriel. Le corps est aussi prérempli en texte lisible. Pour obtenir le tableau HTML, sélectionnez tout le corps dans Outlook puis choisissez Coller.
