@@ -749,11 +749,12 @@ $('#requestPrepApproval').onclick=()=>{
   const chosen=rows.filter(row=>selectedRows.has(row._id));if(!chosen.length)return;
   const context=$('#prepWorkContext').value.trim()||'......';
   const clean=value=>String(value??'').replace(/[|\r\n]+/g,' ').replace(/\s+/g,' ').trim();
-  const items=[
-    '| Code SIGMA | Désignation | Qté demandée | Qté en stock |',
-    '| --- | --- | ---: | ---: |',
-    ...chosen.map(row=>'| '+clean(row.Article||'Non renseigné')+' | '+clean(row.Des_Article||'Désignation non renseignée')+' | '+fn(Number(row.Quantite)||Number(row.Qte_Due)||1)+' | '+fn(Number(row.Qte_Mise_Disposition)||0)+' |')
-  ].join('\r\n');
+  const items=chosen.map((row,index)=>[
+    (index+1)+'. Code SIGMA : '+clean(row.Article||'Non renseigné'),
+    '   Désignation : '+clean(row.Des_Article||'Désignation non renseignée'),
+    '   Qté demandée : '+fn(Number(row.Quantite)||Number(row.Qte_Due)||1),
+    '   Qté en stock : '+fn(Number(row.Qte_Mise_Disposition)||0)
+  ].join('\r\n')).join('\r\n\r\n');
   const body=['Bonjour,','','Dans le cadre des travaux ('+context+'), nous vous remercions de bien vouloir nous donner votre accord pour la préparation et la mise à disposition des articles ci-dessous :','',items,'','Merci d’avance pour votre accord.','','Cordialement,'].join('\r\n');
   const subject='Demande d’accord pour la préparation des articles sélectionnés';
   window.location.href='mailto:?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
