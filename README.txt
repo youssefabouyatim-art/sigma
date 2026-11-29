@@ -10,3 +10,5 @@ Demande d’accord : sélectionnez les articles, renseignez le contexte des trav
 Outlook iPhone : le bouton copie le message avec un tableau HTML enrichi et ouvre un nouveau courriel. Le corps est aussi prérempli en texte lisible. Pour obtenir le tableau HTML, sélectionnez tout le corps dans Outlook puis choisissez Coller.
 
 Outlook sur téléphone : le courriel contient un emplacement [COLLER LE TABLEAU ICI]. Le bouton copie uniquement le tableau HTML. Dans Outlook, sélectionnez cet emplacement et choisissez Coller. Le tableau utilise une largeur adaptée au mobile, un fond clair, et les quatre colonnes Code SIGMA, Désignation, Qté demandée et Qté en stock.
+
+Dernier fonctionnement mobile : « Copier le courriel avec tableau » copie le courriel complet en HTML et en texte simple sans ouvrir Outlook. Dans Outlook, créez un seul nouveau message et collez le contenu une fois dans le corps. Le cache applicatif est renouvelé en v24.
